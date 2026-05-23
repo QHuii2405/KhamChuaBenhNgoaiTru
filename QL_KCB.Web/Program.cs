@@ -10,6 +10,7 @@ using QL_KCB.Application.Services.PhatThuoc;
 using QL_KCB.Domain.Interfaces;
 using QL_KCB.Infrastructure.Data;
 using QL_KCB.Infrastructure.Repositories;
+using QL_KCB.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +25,16 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Setup Dependency Injection for Clean Architecture
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IBenhNhanService, BenhNhanService>();
-builder.Services.AddScoped<ITiepTanService, TiepTanService>();
+builder.Services.AddScoped<INhanVienService, NhanVienService>();
+builder.Services.AddScoped<IKhoaService, KhoaService>();
+builder.Services.AddScoped<IPhongService, PhongService>();
+builder.Services.AddScoped<IThuocService, ThuocService>();
+builder.Services.AddScoped<IDichVuService, DichVuService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IQuanLyKhoService, QuanLyKhoService>();
+builder.Services.AddScoped<IHoaDonService, HoaDonService>();
+builder.Services.AddScoped<IBackupService, BackupService>();
+builder.Services.AddScoped<ITiepTanService, QL_KCB.Infrastructure.Services.TiepTanService>();
 builder.Services.AddScoped<IBacSiService, BacSiService>();
 builder.Services.AddScoped<IThuNganService, ThuNganService>();
 builder.Services.AddScoped<IPhatThuocService, PhatThuocService>();

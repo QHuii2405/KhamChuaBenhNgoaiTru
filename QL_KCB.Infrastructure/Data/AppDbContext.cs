@@ -45,6 +45,8 @@ namespace QL_KCB.Infrastructure.Data
         public DbSet<TonKho> TonKho { get; set; }
         public DbSet<PhieuNhap> PhieuNhap { get; set; }
         public DbSet<CT_PhieuNhap> CT_PhieuNhap { get; set; }
+        public DbSet<PhieuChuyen> PhieuChuyen { get; set; }
+        public DbSet<CT_PhieuChuyen> CT_PhieuChuyen { get; set; }
         
         public DbSet<HoaDon> HoaDon { get; set; }
         public DbSet<CT_HoaDon_DV> CT_HoaDon_DV { get; set; }
@@ -94,6 +96,8 @@ namespace QL_KCB.Infrastructure.Data
             modelBuilder.Entity<TonKho>().HasKey(x => x.MaTonKho);
             modelBuilder.Entity<PhieuNhap>().HasKey(x => x.MaPhieuNhap);
             modelBuilder.Entity<CT_PhieuNhap>().HasKey(x => x.MaCTPN);
+            modelBuilder.Entity<PhieuChuyen>().HasKey(x => x.MaPhieuChuyen);
+            modelBuilder.Entity<CT_PhieuChuyen>().HasKey(x => x.MaCTPC);
             
             modelBuilder.Entity<HoaDon>().HasKey(x => x.MaHD);
             modelBuilder.Entity<CT_HoaDon_DV>().HasKey(x => x.MaCTHD);

@@ -24,7 +24,13 @@ const LoginPage = () => {
       if (response.data && response.data.token) {
         localStorage.setItem('jwt_token', response.data.token);
         localStorage.setItem('username', response.data.username);
-        navigate('/reception');
+        localStorage.setItem('role', response.data.role);
+
+        if (response.data.role === 'Admin') {
+          navigate('/admin/dashboard');
+        } else {
+          navigate('/reception');
+        }
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Đăng nhập thất bại. Vui lòng thử lại.');
@@ -85,8 +91,9 @@ const LoginPage = () => {
           </button>
         </form>
         
-        <div style={{ marginTop: '20px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-          <p>Tài khoản Test: admin / admin</p>
+        <div style={{ marginTop: '20px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: '1.5' }}>
+          <p>Admin: admin / admin</p>
+          <p>Nhân viên: staff / staff</p>
         </div>
       </div>
     </div>

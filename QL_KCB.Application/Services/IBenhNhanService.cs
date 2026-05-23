@@ -9,5 +9,7 @@ namespace QL_KCB.Application.Services
         Task<IEnumerable<BenhNhan>> GetAllBenhNhanAsync();
         Task<BenhNhan?> GetBenhNhanByIdAsync(string id);
         Task CreateBenhNhanAsync(BenhNhan benhNhan);
+        Task UpdateBenhNhanAsync(BenhNhan benhNhan);
+        Task DeleteBenhNhanAsync(BenhNhan benhNhan);
     }
 }

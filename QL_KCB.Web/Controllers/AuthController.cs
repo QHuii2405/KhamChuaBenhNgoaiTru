@@ -29,31 +29,39 @@ namespace QL_KCB.Web.Controllers
         public IActionResult Login([FromBody] LoginRequest request)
         {
             // Dummy authentication for PoC
-            // In a real scenario, you'd check against TaiKhoan table
+            string role = "";
             if (request.Username == "admin" && request.Password == "admin")
             {
-                var tokenHandler = new JwtSecurityTokenHandler();
-                var secretKey = _configuration["JwtSettings:SecretKey"] ?? "a_very_long_secret_key_for_testing_purposes_only_12345!";
-                var key = Encoding.UTF8.GetBytes(secretKey);
-
-                var tokenDescriptor = new SecurityTokenDescriptor
-                {
-                    Subject = new ClaimsIdentity(new[]
-                    {
-                        new Claim(ClaimTypes.Name, request.Username),
-                        new Claim(ClaimTypes.Role, "Admin")
-                    }),
-                    Expires = DateTime.UtcNow.AddHours(8),
-                    SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
-                };
-
-                var token = tokenHandler.CreateToken(tokenDescriptor);
-                var tokenString = tokenHandler.WriteToken(token);
-
-                return Ok(new { Token = tokenString, Username = request.Username, Role = "Admin" });
+                role = "Admin";
+            }
+            else if (request.Username == "staff" && request.Password == "staff")
+            {
+                role = "Staff";
+            }
+            else
+            {
+                return Unauthorized(new { Message = "Sai tên đăng nhập hoặc mật khẩu" });
             }
 
-            return Unauthorized(new { Message = "Sai tên đăng nhập hoặc mật khẩu" });
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var secretKey = _configuration["JwtSettings:SecretKey"] ?? "a_very_long_secret_key_for_testing_purposes_only_12345!";
+            var key = Encoding.UTF8.GetBytes(secretKey);
+
+            var tokenDescriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.Name, request.Username),
+                    new Claim(ClaimTypes.Role, role)
+                }),
+                Expires = DateTime.UtcNow.AddHours(8),
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+            };
+
+            var token = tokenHandler.CreateToken(tokenDescriptor);
+            var tokenString = tokenHandler.WriteToken(token);
+
+            return Ok(new { Token = tokenString, Username = request.Username, Role = role });
         }
     }
 }

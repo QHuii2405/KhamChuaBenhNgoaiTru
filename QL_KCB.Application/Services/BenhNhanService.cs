@@ -29,5 +29,17 @@ namespace QL_KCB.Application.Services
             await _unitOfWork.BenhNhanRepository.AddAsync(benhNhan);
             await _unitOfWork.SaveChangesAsync();
         }
+
+        public async Task UpdateBenhNhanAsync(BenhNhan benhNhan)
+        {
+            _unitOfWork.BenhNhanRepository.Update(benhNhan);
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task DeleteBenhNhanAsync(BenhNhan benhNhan)
+        {
+            _unitOfWork.BenhNhanRepository.Delete(benhNhan);
+            await _unitOfWork.SaveChangesAsync();
+        }
     }
 }
