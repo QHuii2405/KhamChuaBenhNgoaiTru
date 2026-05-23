@@ -1,0 +1,17 @@
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Infrastructure.deps.json
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Infrastructure.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Infrastructure.pdb
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Application.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Domain.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Application.pdb
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\bin\Debug\net10.0\QL_KCB.Domain.pdb
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.csproj.AssemblyReference.cache
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.AssemblyInfoInputs.cache
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.AssemblyInfo.cs
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.csproj.CoreCompileInputs.cache
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.I.DECDB3C5.Up2Date
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\refint\QL_KCB.Infrastructure.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\QL_KCB.Infrastructure.pdb
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Infrastructure\obj\Debug\net10.0\ref\QL_KCB.Infrastructure.dll

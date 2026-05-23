@@ -1,0 +1,11 @@
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\bin\Debug\net10.0\QL_KCB.Domain.deps.json
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\bin\Debug\net10.0\QL_KCB.Domain.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\bin\Debug\net10.0\QL_KCB.Domain.pdb
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\QL_KCB.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\QL_KCB.Domain.AssemblyInfoInputs.cache
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\QL_KCB.Domain.AssemblyInfo.cs
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\QL_KCB.Domain.csproj.CoreCompileInputs.cache
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\QL_KCB.Domain.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\refint\QL_KCB.Domain.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\QL_KCB.Domain.pdb
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Domain\obj\Debug\net10.0\ref\QL_KCB.Domain.dll

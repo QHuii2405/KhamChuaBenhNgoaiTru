@@ -1,0 +1,37 @@
+@model IEnumerable<QL_KCB.Domain.Entities.BenhNhan>
+
+@{
+    ViewData["Title"] = "Danh sách Bệnh Nhân";
+}
+
+<h1>Danh sách Bệnh Nhân (Clean Architecture PoC)</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã BN</th>
+            <th>Họ Tên</th>
+            <th>SDT</th>
+            <th>Email</th>
+            <th>BHYT</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaBN</td>
+                <td>@item.HoTen</td>
+                <td>@item.SDT</td>
+                <td>@item.Email</td>
+                <td>@(item.BHYT ? "Có" : "Không")</td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center">Chưa có dữ liệu</td>
+            </tr>
+        }
+    </tbody>
+</table>

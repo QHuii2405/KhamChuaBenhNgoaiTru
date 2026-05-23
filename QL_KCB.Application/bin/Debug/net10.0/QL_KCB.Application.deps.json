@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "QL_KCB.Application/1.0.0": {
+        "dependencies": {
+          "QL_KCB.Domain": "1.0.0"
+        },
+        "runtime": {
+          "QL_KCB.Application.dll": {}
+        }
+      },
+      "QL_KCB.Domain/1.0.0": {
+        "runtime": {
+          "QL_KCB.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "QL_KCB.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "QL_KCB.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

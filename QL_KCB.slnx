@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="QL_KCB.Application/QL_KCB.Application.csproj" />
+  <Project Path="QL_KCB.Domain/QL_KCB.Domain.csproj" />
+  <Project Path="QL_KCB.Infrastructure/QL_KCB.Infrastructure.csproj" />
+  <Project Path="QL_KCB.Web/QL_KCB.Web.csproj" />
+</Solution>
