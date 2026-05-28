@@ -1,10 +1,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.IO;
+using System.Text.Json;
 using System.Threading.Tasks;
+using QL_KCB.Infrastructure.Services;
 
 namespace QL_KCB.Web.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
     [ApiController]
     public class AiApiController : ControllerBase
@@ -46,9 +50,23 @@ namespace QL_KCB.Web.Controllers
         }
 
         [HttpPost("settings")]
-        public IActionResult SaveSettings([FromBody] object settings)
+        public IActionResult SaveSettings([FromBody] AiManagementConfig settings)
         {
-            return Ok(new { success = true, message = "Đã lưu cấu hình tự động huấn luyện." });
+            try
+            {
+                string baseDir = Path.Combine(Directory.GetCurrentDirectory(), "AppDataConfigs");
+                if (!Directory.Exists(baseDir)) Directory.CreateDirectory(baseDir);
+                
+                string configFilePath = Path.Combine(baseDir, "ai_config.json");
+                string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true });
+                System.IO.File.WriteAllText(configFilePath, json);
+                
+                return Ok(new { success = true, message = "Đã lưu cấu hình tự động huấn luyện." });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = "Lỗi khi lưu cấu hình: " + ex.Message });
+            }
         }
     }
 }

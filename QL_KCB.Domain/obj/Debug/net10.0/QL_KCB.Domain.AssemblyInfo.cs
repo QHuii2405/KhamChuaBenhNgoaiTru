@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QL_KCB.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0bcdfe97753c4fccf292e7d9283ac4badb30b1a0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a0a420fd7b7325f7ab705b69a8511dd5a6ad4588")]
 [assembly: System.Reflection.AssemblyProductAttribute("QL_KCB.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QL_KCB.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

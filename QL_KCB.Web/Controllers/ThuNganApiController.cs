@@ -2,11 +2,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QL_KCB.Application.DTOs;
 using QL_KCB.Application.Services.ThuNgan;
+using System;
 using System.Threading.Tasks;
 
 namespace QL_KCB.Web.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Cashier,Staff")]
     [Route("api/[controller]")]
     [ApiController]
     public class ThuNganApiController : ControllerBase
@@ -18,22 +19,57 @@ namespace QL_KCB.Web.Controllers
             _thuNganService = thuNganService;
         }
 
-        [HttpPost("thanh-toan")]
-        public async Task<IActionResult> ThanhToan([FromBody] ThanhToanDTO request)
+        [HttpGet("danh-sach-no")]
+        public async Task<IActionResult> GetDanhSachNo()
         {
-            if (!ModelState.IsValid)
+            var list = await _thuNganService.GetDanhSachChoThuTienAsync();
+            return Ok(list);
+        }
+
+        [HttpGet("chi-tiet/{maHD}")]
+        public async Task<IActionResult> GetChiTietHoaDon(int maHD)
+        {
+            var list = await _thuNganService.GetChiTietHoaDonAsync(maHD);
+            return Ok(list);
+        }
+
+        [HttpPost("xac-nhan")]
+        public async Task<IActionResult> XacNhanThanhToan([FromBody] XacNhanThanhToanDTO request)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+            var result = await _thuNganService.XacNhanThuTienAsync(request);
+            if (result.Success) return Ok(result);
+            return BadRequest(result);
+        }
+
+        [HttpGet("lich-su")]
+        public async Task<IActionResult> GetLichSu([FromQuery] string? tuNgay, [FromQuery] string? denNgay)
+        {
+            var dtTuNgay = string.IsNullOrEmpty(tuNgay) ? DateTime.Today : DateTime.Parse(tuNgay);
+            var dtDenNgay = string.IsNullOrEmpty(denNgay) ? DateTime.Today : DateTime.Parse(denNgay);
+
+            var list = await _thuNganService.GetLichSuThuTienAsync(dtTuNgay, dtDenNgay);
+            return Ok(list);
+        }
+
+        [HttpGet("in-bien-lai/{maHD}")]
+        public async Task<IActionResult> InBienLai(int maHD)
+        {
+            try
             {
-                return BadRequest(ModelState);
+                var filePath = await _thuNganService.GenerateInvoicePdfAsync(maHD);
+                if (!System.IO.File.Exists(filePath))
+                {
+                    return NotFound(new { success = false, message = "Không thể tạo file PDF" });
+                }
+                
+                var bytes = await System.IO.File.ReadAllBytesAsync(filePath);
+                return File(bytes, "application/pdf", System.IO.Path.GetFileName(filePath));
             }
-
-            var maHD = await _thuNganService.ThanhToanToanBoAsync(request);
-
-            if (maHD > 0)
+            catch (Exception ex)
             {
-                return Ok(new { success = true, message = "Thanh toán thành công", maHoaDon = maHD });
+                return BadRequest(new { success = false, message = ex.Message });
             }
-
-            return BadRequest(new { success = false, message = "Thanh toán thất bại. Phiếu khám không tồn tại hoặc đã thanh toán." });
         }
     }
 }

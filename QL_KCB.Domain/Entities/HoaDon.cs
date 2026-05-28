@@ -27,6 +27,7 @@ namespace QL_KCB.Domain.Entities
         public decimal? TienBHYTChiTra { get; set; }
         public decimal TienBenhNhanTra { get; set; }
         public string? MaNV_ThuNgan { get; set; }
+        public string? TrangThaiThanhToan { get; set; }
     }
 
     public class CT_HoaDon_Thuoc
@@ -34,9 +35,11 @@ namespace QL_KCB.Domain.Entities
         public int MaCTHD { get; set; }
         public int MaHD { get; set; }
         public int? MaDonThuoc { get; set; }
+        public decimal SoLuong { get; set; }
         public decimal TongTienGoc { get; set; }
         public decimal? TienBHYTChiTra { get; set; }
         public decimal TienBenhNhanTra { get; set; }
         public string? MaNV_ThuNgan { get; set; }
+        public string? TrangThaiThanhToan { get; set; }
     }
 }

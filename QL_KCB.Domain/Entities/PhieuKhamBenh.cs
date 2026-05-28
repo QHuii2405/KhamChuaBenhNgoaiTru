@@ -15,6 +15,9 @@ namespace QL_KCB.Domain.Entities
         public string? KetLuan { get; set; }
         public string? MaBacSiKham { get; set; }
         public int? MaPhong { get; set; }
+        public string? DanDo { get; set; }
+        public DateTime? NgayTaiKham { get; set; }
+        public virtual BenhNhan? BenhNhan { get; set; }
     }
 
     public class ChiTietChanDoan

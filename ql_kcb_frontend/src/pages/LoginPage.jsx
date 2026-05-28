@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiUser, FiLock, FiLogOut } from 'react-icons/fi';
+import { FiLock, FiUser } from 'react-icons/fi';
 import api from '../services/api';
 
 const LoginPage = () => {
@@ -10,30 +10,42 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  const handleLogin = async (event) => {
+    event.preventDefault();
     setError('');
     setLoading(true);
 
     try {
       const response = await api.post('/Auth/login', {
-        username,
-        password
+        username: username.trim(),
+        password: password.trim()
       });
+      const data = response.data;
 
-      if (response.data && response.data.token) {
-        localStorage.setItem('jwt_token', response.data.token);
-        localStorage.setItem('username', response.data.username);
-        localStorage.setItem('role', response.data.role);
+      if (!data?.token) {
+        setError('Phản hồi đăng nhập không có token.');
+        return;
+      }
 
-        if (response.data.role === 'Admin') {
-          navigate('/admin/dashboard');
-        } else {
-          navigate('/reception');
-        }
+      localStorage.setItem('jwt_token', data.token);
+      localStorage.setItem('username', data.username || username);
+      localStorage.setItem('displayName', data.displayName || data.username || username);
+      localStorage.setItem('role', data.role || 'Staff');
+      localStorage.setItem('maNV', data.maNV || '');
+      localStorage.setItem('maBN', data.maBN || '');
+      localStorage.setItem('maChucVu', data.maChucVu || '');
+      localStorage.setItem('maPhong', data.maPhong || '');
+      localStorage.setItem('maKhoa', data.maKhoa || '');
+
+      if (data.role === 'Patient') {
+        navigate('/');
+      } else {
+        navigate(data.defaultPath || (data.role === 'Admin' ? '/admin/dashboard' : '/reception'));
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Đăng nhập thất bại. Vui lòng thử lại.');
+      const status = err.response?.status;
+      const message = err.response?.data?.message || err.message || 'Không rõ lỗi';
+      setError(status ? `Đăng nhập thất bại (${status}): ${message}` : `Không gọi được API đăng nhập: ${message}`);
     } finally {
       setLoading(false);
     }
@@ -43,7 +55,7 @@ const LoginPage = () => {
     <div className="login-container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
       <div className="glass-panel animate-fade-in" style={{ width: '100%', maxWidth: '400px', padding: '40px' }}>
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <h2 className="nav-brand" style={{ fontSize: '2rem', marginBottom: '10px' }}>MedCare Admin</h2>
+          <h2 className="nav-brand" style={{ fontSize: '2rem', marginBottom: '10px' }}>MedCare</h2>
           <p style={{ color: 'var(--text-muted)' }}>Đăng nhập hệ thống quản lý</p>
         </div>
 
@@ -58,13 +70,13 @@ const LoginPage = () => {
             <label>Tên đăng nhập</label>
             <div style={{ position: 'relative' }}>
               <FiUser style={{ position: 'absolute', top: '14px', left: '16px', color: 'var(--text-muted)' }} />
-              <input 
-                type="text" 
-                className="form-control" 
+              <input
+                type="text"
+                className="form-control"
                 style={{ paddingLeft: '44px' }}
-                placeholder="Nhập tài khoản..."
+                placeholder="Nhập tài khoản, số điện thoại hoặc email"
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                onChange={(event) => setUsername(event.target.value)}
                 required
               />
             </div>
@@ -74,27 +86,22 @@ const LoginPage = () => {
             <label>Mật khẩu</label>
             <div style={{ position: 'relative' }}>
               <FiLock style={{ position: 'absolute', top: '14px', left: '16px', color: 'var(--text-muted)' }} />
-              <input 
-                type="password" 
-                className="form-control" 
+              <input
+                type="password"
+                className="form-control"
                 style={{ paddingLeft: '44px' }}
-                placeholder="••••••••"
+                placeholder="Nhập mật khẩu"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(event) => setPassword(event.target.value)}
                 required
               />
             </div>
           </div>
 
-          <button type="submit" className="btn" style={{ width: '100%', fontSize: '1.1rem' }} disabled={loading}>
+          <button type="submit" className="btn btn-custom" style={{ width: '100%', fontSize: '1.1rem', color: 'white' }} disabled={loading}>
             {loading ? 'Đang xử lý...' : 'Đăng nhập'}
           </button>
         </form>
-        
-        <div style={{ marginTop: '20px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: '1.5' }}>
-          <p>Admin: admin / admin</p>
-          <p>Nhân viên: staff / staff</p>
-        </div>
       </div>
     </div>
   );

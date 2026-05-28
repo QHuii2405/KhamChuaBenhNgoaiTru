@@ -16,6 +16,23 @@ namespace QL_KCB.Application.DTOs
         public int? MaKhungGio { get; set; }
     }
 
+    public class DangKyKhamTuTheDTO
+    {
+        [Required(ErrorMessage = "Họ tên là bắt buộc")]
+        public string HoTen { get; set; } = string.Empty;
+        public string? CCCD { get; set; }
+        public string? SDT { get; set; }
+        public DateTime? NgaySinh { get; set; }
+        public string? GioiTinh { get; set; }
+        public string? DiaChi { get; set; }
+        public bool BHYT { get; set; }
+        public string? SoTheBHYT { get; set; }
+        public DateTime? HanSuDungBHYT { get; set; }
+        public int? MucHuongBHYT { get; set; }
+        public string? TuyenKham { get; set; }
+        public string LoaiThe { get; set; } = "CCCD";
+    }
+
     public class PhieuKhamResultDTO
     {
         public bool Success { get; set; }
@@ -24,7 +41,17 @@ namespace QL_KCB.Application.DTOs
         public int SoThuTu { get; set; }
     }
 
-    // Dành cho Danh sách Kiosk/Online đang chờ xử lý
+    public class KioskDangKyResultDTO
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; } = string.Empty;
+        public int MaPhieuDK { get; set; }
+        public string MaBN { get; set; } = string.Empty;
+        public string TenBN { get; set; } = string.Empty;
+        public int STT { get; set; }
+        public string TenPhong { get; set; } = string.Empty;
+    }
+
     public class DanhSachChoDTO
     {
         public int MaPhieuDK { get; set; }
@@ -41,7 +68,6 @@ namespace QL_KCB.Application.DTOs
         public string TrangThai { get; set; } = string.Empty;
     }
 
-    // Dành cho form Xác nhận chỉ định dịch vụ
     public class XacNhanDichVuDTO
     {
         [Required]
@@ -77,5 +103,21 @@ namespace QL_KCB.Application.DTOs
         public int MaPhong { get; set; }
         public string TenPhong { get; set; } = string.Empty;
         public int SoNguoiCho { get; set; }
+    }
+
+    public class LichSuTiepNhanDTO
+    {
+        public int MaPhieuDK { get; set; }
+        public int? MaPhieuKhamBenh { get; set; }
+        public string HinhThucDangKy { get; set; } = string.Empty;
+        public DateTime NgayDangKy { get; set; }
+        public DateTime? NgayKham { get; set; }
+        public string MaBN { get; set; } = string.Empty;
+        public string HoTen { get; set; } = string.Empty;
+        public bool CoBHYT { get; set; }
+        public string TrangThai { get; set; } = string.Empty;
+        public string TenPhong { get; set; } = string.Empty;
+        public string TenKhoa { get; set; } = string.Empty;
+        public int? STT { get; set; }
     }
 }

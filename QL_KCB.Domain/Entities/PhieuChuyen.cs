@@ -18,6 +18,7 @@ namespace QL_KCB.Domain.Entities
         public int MaCTPC { get; set; }
         public int MaPhieuChuyen { get; set; }
         public string MaThuoc { get; set; } = string.Empty;
+        public string MaLo { get; set; } = string.Empty;
         public int SoLuong { get; set; }
     }
 }

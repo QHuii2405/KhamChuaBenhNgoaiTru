@@ -2,6 +2,13 @@ using System;
 
 namespace QL_KCB.Domain.Entities
 {
+    public class Kho
+    {
+        public int MaKho { get; set; }
+        public string TenKho { get; set; } = string.Empty;
+        public string TrangThai { get; set; } = string.Empty;
+    }
+
     public class TonKho
     {
         public int MaTonKho { get; set; }

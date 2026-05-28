@@ -1,24 +1,27 @@
-import { NavLink } from 'react-router-dom';
-import { FiHome, FiUserPlus, FiActivity, FiDollarSign, FiPackage, FiLogOut, FiUsers } from 'react-icons/fi';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { FiActivity, FiDollarSign, FiHome, FiLogOut, FiPackage, FiUserPlus } from 'react-icons/fi';
+
+const authKeys = ['jwt_token', 'username', 'displayName', 'role', 'maNV', 'maBN', 'maChucVu', 'maPhong', 'maKhoa'];
 
 const Sidebar = () => {
   const navigate = useNavigate();
-  const username = localStorage.getItem('username') || 'Admin';
+  const displayName = localStorage.getItem('displayName') || localStorage.getItem('username') || 'Nhân viên';
+  const role = localStorage.getItem('role') || 'Staff';
 
   const handleLogout = () => {
-    localStorage.removeItem('jwt_token');
-    localStorage.removeItem('username');
+    authKeys.forEach((key) => localStorage.removeItem(key));
     navigate('/login');
   };
 
-  const navLinks = [
-    { path: '/admin/benh-nhan', name: 'DS Bệnh Nhân', icon: <FiUsers /> },
-    { path: '/reception', name: 'Tiếp Tân', icon: <FiUserPlus /> },
-    { path: '/doctor', name: 'Bác Sĩ', icon: <FiActivity /> },
-    { path: '/cashier', name: 'Thu Ngân', icon: <FiDollarSign /> },
-    { path: '/pharmacy', name: 'Phát Thuốc', icon: <FiPackage /> }
+  const allLinks = [
+    { path: '/reception', name: 'Tiếp tân', icon: <FiUserPlus />, roles: ['Reception', 'Staff'] },
+    { path: '/doctor', name: 'Bác sĩ', icon: <FiActivity />, roles: ['Doctor', 'Staff'] },
+    { path: '/cashier', name: 'Thu ngân', icon: <FiDollarSign />, roles: ['Cashier', 'Staff'] },
+    { path: '/cls', name: 'Cận lâm sàng', icon: <FiActivity />, roles: ['CLS', 'Staff'] },
+    { path: '/pharmacy', name: 'Phát thuốc', icon: <FiPackage />, roles: ['Pharmacy', 'Staff'] }
   ];
+  const navLinks = allLinks.filter((link) => link.roles.includes(role));
+  const visibleLinks = navLinks.length > 0 ? navLinks : allLinks;
 
   return (
     <div className="glass-panel" style={{ width: '250px', height: 'calc(100vh - 40px)', margin: '20px', display: 'flex', flexDirection: 'column', padding: '20px', position: 'fixed' }}>
@@ -27,16 +30,16 @@ const Sidebar = () => {
       </div>
 
       <div style={{ flex: 1 }}>
-        {navLinks.map((link) => (
-          <NavLink 
-            key={link.path} 
+        {visibleLinks.map((link) => (
+          <NavLink
+            key={link.path}
             to={link.path}
-            className={({isActive}) => `sidebar-link ${isActive ? 'active' : ''}`}
-            style={({isActive}) => ({
-              display: 'flex', 
-              alignItems: 'center', 
-              padding: '12px 15px', 
-              marginBottom: '10px', 
+            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            style={({ isActive }) => ({
+              display: 'flex',
+              alignItems: 'center',
+              padding: '12px 15px',
+              marginBottom: '10px',
               borderRadius: '8px',
               textDecoration: 'none',
               color: isActive ? 'white' : 'var(--text-muted)',
@@ -53,7 +56,7 @@ const Sidebar = () => {
 
       <div style={{ marginTop: 'auto', borderTop: '1px solid var(--glass-border)', paddingTop: '20px' }}>
         <div style={{ marginBottom: '15px', color: 'var(--text-main)' }}>
-          <FiHome style={{ marginRight: '10px' }} /> {username}
+          <FiHome style={{ marginRight: '10px' }} /> {displayName}
         </div>
         <button onClick={handleLogout} className="btn" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', background: 'rgba(239, 68, 68, 0.8)' }}>
           <FiLogOut /> Đăng xuất

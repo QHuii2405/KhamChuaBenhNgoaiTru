@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using QL_KCB.Domain.Entities;
+using System.Linq;
 
 namespace QL_KCB.Infrastructure.Data
 {
@@ -41,7 +42,7 @@ namespace QL_KCB.Infrastructure.Data
         public DbSet<ThanhPhanThuoc> ThanhPhanThuoc { get; set; }
         public DbSet<PhieuPhatThuoc> PhieuPhatThuoc { get; set; }
         public DbSet<CT_PhieuPhat> CT_PhieuPhat { get; set; }
-        
+        public DbSet<Kho> Kho { get; set; }
         public DbSet<TonKho> TonKho { get; set; }
         public DbSet<PhieuNhap> PhieuNhap { get; set; }
         public DbSet<CT_PhieuNhap> CT_PhieuNhap { get; set; }
@@ -81,6 +82,11 @@ namespace QL_KCB.Infrastructure.Data
             modelBuilder.Entity<PhieuChiDinh>().HasKey(x => x.MaPhieuChiDinh);
             modelBuilder.Entity<ChiTietChiDinh>().HasKey(x => x.MaCTChiDinh);
             modelBuilder.Entity<PhieuKhamSangLoc>().HasKey(x => x.MaPhieuKhamSL);
+            modelBuilder.Entity<PhieuKhamBenh>()
+                .HasOne(x => x.BenhNhan)
+                .WithMany()
+                .HasForeignKey(x => x.MaBN)
+                .HasPrincipalKey(x => x.MaBN);
             
             modelBuilder.Entity<DonThuoc>().HasKey(x => x.MaDonThuoc);
             modelBuilder.Entity<ChiTietDonThuoc>().HasKey(x => x.MaCTDonThuoc);
@@ -93,6 +99,7 @@ namespace QL_KCB.Infrastructure.Data
             modelBuilder.Entity<PhieuPhatThuoc>().HasKey(x => x.MaPhieuPhat);
             modelBuilder.Entity<CT_PhieuPhat>().HasKey(x => x.MaCTPhieuPhat);
             
+            modelBuilder.Entity<Kho>().HasKey(x => x.MaKho);
             modelBuilder.Entity<TonKho>().HasKey(x => x.MaTonKho);
             modelBuilder.Entity<PhieuNhap>().HasKey(x => x.MaPhieuNhap);
             modelBuilder.Entity<CT_PhieuNhap>().HasKey(x => x.MaCTPN);
@@ -105,6 +112,15 @@ namespace QL_KCB.Infrastructure.Data
             modelBuilder.Entity<BienLaiThuTien>().HasKey(x => x.MaBienLai);
             
             modelBuilder.Entity<KetQuaCLS>().HasKey(x => x.MaKetQua);
+
+            foreach (var property in modelBuilder.Model
+                .GetEntityTypes()
+                .SelectMany(entity => entity.GetProperties())
+                .Where(property => property.ClrType == typeof(decimal) || property.ClrType == typeof(decimal?)))
+            {
+                property.SetPrecision(18);
+                property.SetScale(2);
+            }
         }
     }
 }

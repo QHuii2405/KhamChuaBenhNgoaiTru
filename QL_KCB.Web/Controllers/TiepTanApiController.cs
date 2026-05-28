@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace QL_KCB.Web.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Reception,Staff")]
     [Route("api/[controller]")]
     [ApiController]
     public class TiepTanApiController : ControllerBase
@@ -35,6 +35,16 @@ namespace QL_KCB.Web.Controllers
             var dtDenNgay = string.IsNullOrEmpty(denNgay) ? DateTime.Today : DateTime.Parse(denNgay);
 
             var list = await _tiepTanService.GetDanhSachChoXacNhanAsync(dtTuNgay, dtDenNgay);
+            return Ok(list);
+        }
+
+        [HttpGet("lich-su")]
+        public async Task<IActionResult> GetLichSu([FromQuery] string? tuNgay, [FromQuery] string? denNgay)
+        {
+            var dtTuNgay = string.IsNullOrEmpty(tuNgay) ? DateTime.Today : DateTime.Parse(tuNgay);
+            var dtDenNgay = string.IsNullOrEmpty(denNgay) ? DateTime.Today : DateTime.Parse(denNgay);
+
+            var list = await _tiepTanService.GetLichSuTiepNhanAsync(dtTuNgay, dtDenNgay);
             return Ok(list);
         }
 

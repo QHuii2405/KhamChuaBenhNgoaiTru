@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 
 namespace QL_KCB.Web.Controllers
 {
-    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Pharmacy,Staff")]
     public class PhatThuocApiController : ControllerBase
     {
         private readonly IPhatThuocService _phatThuocService;
@@ -17,28 +17,44 @@ namespace QL_KCB.Web.Controllers
             _phatThuocService = phatThuocService;
         }
 
-        public class PhatThuocRequest
+        [HttpGet("danh-sach/{trangThai}")]
+        public async Task<IActionResult> GetDanhSach(string trangThai)
         {
-            public int MaDonThuoc { get; set; }
-            public string MaNhanVien { get; set; } = string.Empty;
+            var data = await _phatThuocService.GetDanhSachChoPhatAsync(trangThai);
+            return Ok(data);
         }
 
-        [HttpPost("xac-nhan")]
-        public async Task<IActionResult> XacNhanPhatThuoc([FromBody] PhatThuocRequest request)
+        [HttpGet("chi-tiet/{maDonThuoc}")]
+        public async Task<IActionResult> GetChiTiet(int maDonThuoc)
         {
-            if (!ModelState.IsValid)
+            var data = await _phatThuocService.GetChiTietDonThuocAsync(maDonThuoc);
+            return data == null ? NotFound(new { success = false, message = "Không tìm thấy đơn thuốc." }) : Ok(data);
+        }
+
+        [HttpPost("xac-nhan/{maDonThuoc}")]
+        public async Task<IActionResult> XacNhanPhat(int maDonThuoc)
+        {
+            try
             {
-                return BadRequest(ModelState);
+                var maNV = User.Identity?.Name ?? "NV001";
+                var result = await _phatThuocService.XacNhanPhatThuocAsync(maDonThuoc, maNV);
+                return result
+                    ? Ok(new { success = true, message = "Đã phát thuốc thành công." })
+                    : BadRequest(new { success = false, message = "Không thể phát thuốc. Vui lòng kiểm tra trạng thái thanh toán." });
             }
-
-            var result = await _phatThuocService.PhatThuocAsync(request.MaDonThuoc, request.MaNhanVien);
-
-            if (result)
+            catch (System.Exception ex)
             {
-                return Ok(new { success = true, message = "Phát thuốc thành công và đã trừ tồn kho." });
+                return BadRequest(new { success = false, message = ex.Message });
             }
+        }
 
-            return BadRequest(new { success = false, message = "Phát thuốc thất bại. Đơn thuốc không tồn tại hoặc chưa được thanh toán." });
+        [HttpGet("lich-su")]
+        public async Task<IActionResult> GetLichSu([FromQuery] System.DateTime? tuNgay, [FromQuery] System.DateTime? denNgay)
+        {
+            var dTu = tuNgay ?? System.DateTime.Today.AddDays(-7);
+            var dDen = denNgay ?? System.DateTime.Today;
+            var data = await _phatThuocService.GetLichSuPhatThuocAsync(dTu, dDen);
+            return Ok(data);
         }
     }
 }

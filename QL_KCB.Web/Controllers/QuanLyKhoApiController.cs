@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace QL_KCB.Web.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin,Warehouse")]
     [Route("api/[controller]")]
     [ApiController]
     public class QuanLyKhoApiController : ControllerBase

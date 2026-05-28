@@ -229,3 +229,8 @@ D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\obj\Debug\net10.0\QL_KCB.Web
 D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\obj\Debug\net10.0\QL_KCB.Web.genruntimeconfig.cache
 D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\obj\Debug\net10.0\ref\QL_KCB.Web.dll
 D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\bin\Debug\net10.0\Microsoft.Win32.SystemEvents.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\bin\Debug\net10.0\System.Drawing.Common.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\bin\Debug\net10.0\System.Private.Windows.Core.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\bin\Debug\net10.0\System.Private.Windows.GdiPlus.dll
+D:\KhoaLuanKiSu\Project\QL_KCB_CleanArch\QL_KCB.Web\bin\Debug\net10.0\runtimes\win\lib\net10.0\Microsoft.Win32.SystemEvents.dll

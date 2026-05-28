@@ -1,0 +1,564 @@
+/* =========================================================
+   H? TH?NG Y T? MEDICHUB - HOME PAGE STYLE
+   ========================================================= */
+
+/* --- HERO BANNER (SLIDER) --- */
+.hero-section {
+    position: relative;
+}
+
+.hero-img-wrapper img {
+    border-radius: 20px;
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transition: var(--transition-fast);
+}
+
+    /* Ghi d� transform inline khi hover */
+    .hero-img-wrapper img:hover {
+        transform: rotate(0deg) scale(1.02) !important;
+    }
+
+.quick-access-container {
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- HI?N TH? H�NH ?NH & TEXT --- */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-doctor img {
+    height: 280px;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 3px solid var(--light-blue);
+}
+
+.news-img {
+    height: 220px;
+    object-fit: cover;
+    transition: var(--transition-fast);
+}
+
+.card:hover .news-img {
+    transform: scale(1.05);
+}
+
+.img-overflow-hidden {
+    overflow: hidden;
+    border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+}
+
+/* --- TI�U �? C�C SECTION --- */
+.section-title-wrapper {
+    margin-bottom: 3rem;
+}
+
+.section-subtitle {
+    color: var(--primary-blue);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.9rem;
+}
+
+.section-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-blue);
+    margin: 15px auto 0;
+    border-radius: 4px;
+}
+/* --- L�M MU?T SLIDER (Cu?n �m �i 1.2s thay v� 0.6s m?c d?nh) --- */
+.carousel-item {
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 1.2s ease-out !important;
+}
+/* =========================================================
+   HỆ THỐNG Y TẾ MEDICHUB - LAYOUT STYLE
+   ========================================================= */
+
+:root {
+    --primary-blue: #0d6efd;
+    --dark-blue: #0a58ca;
+    --light-blue: #f0f9ff;
+    --text-main: #2c3e50;
+    --text-muted: #6c757d;
+    --transition-fast: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body {
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    background-color: #f8f9fa;
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR THÔNG MINH --- */
+.navbar-client {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    transition: top 0.4s ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.3s;
+    top: 0; /* Giá trị mặc định để JS điều khiển */
+}
+
+.nav-link {
+    font-weight: 700;
+    color: var(--text-main) !important;
+    position: relative;
+    margin: 0 15px; /* Tăng khoảng cách cho thoáng */
+    padding-bottom: 5px;
+    text-transform: uppercase; /* In hoa cho sang */
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: -2px;
+        left: 0;
+        background-color: var(--primary-blue);
+        transition: var(--transition-fast);
+        border-radius: 3px;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+/* --- BUTTONS NAVBAR --- */
+.btn-login {
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue) !important;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 8px 24px;
+    transition: var(--transition-fast);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    background-color: transparent;
+}
+
+    .btn-login:hover {
+        background-color: var(--primary-blue);
+        color: white !important;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+        transform: translateY(-2px);
+    }
+
+.btn-appointment {
+    background-color: var(--primary-blue);
+    color: white !important;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--primary-blue);
+}
+
+    .btn-appointment:hover {
+        background-color: transparent;
+        color: var(--primary-blue) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(13, 110, 253, 0.2);
+    }
+
+/* --- FOOTER --- */
+.footer-client {
+    background: #1a252f;
+    color: #ecf0f1;
+    padding: 70px 0 30px;
+}
+
+.footer-link {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    display: block;
+    margin-bottom: 12px;
+}
+
+    .footer-link:hover {
+        color: #fff;
+        padding-left: 8px;
+    }
+
+/* NÚT TẢI APP TRONG FOOTER (Thay thế cho ảnh hay bị lỗi) */
+.btn-app {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-bottom: 12px;
+    min-width: 150px;
+}
+
+    .btn-app:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border-color: white;
+        transform: translateY(-3px);
+    }
+
+.btn-app-icon {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.btn-app-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+    .btn-app-text small {
+        font-size: 0.65rem;
+        font-weight: normal;
+    }
+
+    .btn-app-text strong {
+        font-size: 0.9rem;
+    }
+
+/* --- UTILITIES CHUNG --- */
+.hover-up {
+    transition: var(--transition-fast);
+}
+
+    .hover-up:hover {
+        transform: translateY(-8px);
+    }
+
+/* =========================================================
+   PATIENT PORTAL — TRANG BỆNH NHÂN
+   ========================================================= */
+
+/* --- BANNER PAGE HEADER --- */
+.page-hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    padding: 2.5rem 0;
+    margin-bottom: 2.5rem;
+}
+
+.page-hero .hero-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+}
+
+.page-hero .hero-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+}
+
+/* --- PATIENT STAT CARD --- */
+.patient-stat-card {
+    background: white;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: var(--transition-fast);
+    overflow: hidden;
+}
+
+    .patient-stat-card:hover {
+        box-shadow: 0 8px 30px rgba(13, 110, 253, 0.15);
+        transform: translateY(-4px);
+    }
+
+/* --- PATIENT CARD (chung) --- */
+.patient-card {
+    background: white;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: var(--transition-fast);
+}
+
+    .patient-card:hover {
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .patient-card .card-header {
+        background: white;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 1.25rem 1.5rem;
+        border-radius: 16px 16px 0 0 !important;
+    }
+
+    .patient-card .card-body {
+        padding: 1.5rem;
+    }
+
+/* --- SECTION TITLE --- */
+.patient-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.patient-section-title i {
+    color: #0d6efd;
+}
+
+/* --- PATIENT BADGES --- */
+.badge-waiting   { background: #fef3c7 !important; color: #92400e; }
+.badge-confirmed { background: #d1fae5 !important; color: #065f46; }
+.badge-cancelled { background: #fee2e2 !important; color: #991b1b; }
+.badge-pending   { background: #dbeafe !important; color: #1e40af; }
+.badge-done      { background: #d1fae5 !important; color: #065f46; }
+
+/* --- PATIENT TABLE --- */
+.patient-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .patient-table thead th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.875rem 1rem;
+        border-bottom: 2px solid #e2e8f0;
+        white-space: nowrap;
+    }
+
+    .patient-table tbody tr {
+        transition: background 0.2s;
+    }
+
+        .patient-table tbody tr:hover {
+            background: #f8faff;
+        }
+
+    .patient-table tbody td {
+        padding: 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .patient-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* --- QUICK ACTION CARD --- */
+.quick-action-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+}
+
+    .quick-action-card:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 8px 25px rgba(13, 110, 253, 0.12);
+        transform: translateY(-3px);
+        text-decoration: none;
+        color: inherit;
+    }
+
+.quick-action-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.quick-action-text .title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+.quick-action-text .desc {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+/* --- TIMELINE CARD (Trạng thái khám) --- */
+.timeline-card {
+    border-radius: 16px;
+    border: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+    .timeline-card .timeline-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+/* --- PRESCRIPTION / INVOICE ITEM --- */
+.prescription-item, .invoice-item {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    transition: var(--transition-fast);
+    background: white;
+}
+
+    .prescription-item:hover, .invoice-item:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+    }
+
+/* --- PROFILE SIDEBAR CARD --- */
+.profile-info-card {
+    border-radius: 16px;
+    border: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.profile-avatar-wrap {
+    text-align: center;
+    padding: 2rem 1.5rem 1rem;
+    background: linear-gradient(135deg, #0d6efd 0%, #198754 100%);
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    color: #0d6efd;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+    border: 3px solid rgba(255,255,255,0.5);
+}
+
+.profile-info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+    .profile-info-item:last-child {
+        border-bottom: none;
+    }
+
+    .profile-info-item .label {
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .profile-info-item .value {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #1e293b;
+    }
+
+/* --- FORM CONTROLS (Patient) --- */
+.patient-form .form-control,
+.patient-form .form-select {
+    border-radius: 10px;
+    padding: 0.625rem 1rem;
+    border: 1.5px solid #e2e8f0;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .patient-form .form-control:focus,
+    .patient-form .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    }
+
+.patient-form label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #475569;
+    margin-bottom: 0.375rem;
+}
+
+/* --- EMPTY STATE --- */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.empty-state-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 2rem;
+    color: #94a3b8;
+}
+
+.empty-state-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state-desc {
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+/* --- PRINT BILL --- */
+@media print {
+    .navbar-client, .footer-client, .no-print { display: none !important; }
+    body { background: white; }
+    .patient-card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .page-hero { padding: 1.5rem 0; }
+    .page-hero .hero-title { font-size: 1.3rem; }
+    .patient-card .card-body { padding: 1rem; }
+    .patient-table thead th, .patient-table tbody td { padding: 0.75rem 0.5rem; font-size: 0.8rem; }
+}
+
+.nav-link { white-space: nowrap !important; }
+.btn-login { white-space: nowrap !important; }
+.btn-appointment { white-space: nowrap !important; }
